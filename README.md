@@ -1,4 +1,4 @@
-# Mini-projet Databricks – Analyse des ventes Retail
+# Mini-projet Databricks
 
 ## 1. Présentation du projet
 
