@@ -77,7 +77,7 @@ VALUES
 ('INV0040','P0020','S003',24,8,'South Warehouse','2026-01-08 15:00:00');
 
 
--- Invalid records for DQ testing
+-- Enregistrements non valides pour les tests de qualité des données
 INSERT INTO inventory VALUES
 (NULL, 101, 'STORE_01', 10, 5, 'Warehouse-A', CURRENT_TIMESTAMP),
 (9991, NULL, 'STORE_02', 20, 5, 'Warehouse-B', CURRENT_TIMESTAMP),

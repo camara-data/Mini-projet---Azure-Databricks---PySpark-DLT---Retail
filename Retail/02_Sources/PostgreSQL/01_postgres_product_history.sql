@@ -56,7 +56,7 @@ VALUES
 ('P0020','Ikea Office Chair','Home','Furniture','Ikea',9999,'Ikea India','2025-01-01',TRUE,'2026-01-01 10:00:00');
 
 
--- Invalid records for DQ testing
+-- testing Enregistrements non valides pour les tests de qualité des données
 INSERT INTO product_catalog VALUES
 (NULL, 'Invalid Product A', 'Electronics', 'Mobiles', 'BrandX', 1000, 'SupplierX', '2024-01-01', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 (9991, NULL, 'Fashion', 'Shoes', 'BrandY', 2000, 'SupplierY', '2024-01-01', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),

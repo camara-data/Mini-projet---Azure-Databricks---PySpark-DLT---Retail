@@ -45,7 +45,8 @@ def fact_sales():
         F.col("t.transaction_id").alias("transaction_id"),
         F.col("t.opportunity_name").alias("opportunity_name"),
         F.col("t.product_id").alias("product_id"),
-        F.col("t.store_id").alias("store_id"),
+        # Cle magasin remapee : codes « S001 »…« S005 » -> identifiants numeriques « 1 »…« 5 » (format de dim_magasin.magasin_id)
+        F.regexp_replace(F.col("t.store_id"), r"^S0*", "").alias("store_id"),
 
         # Mesures de la transaction
         F.col("t.quantity").alias("quantity"),
