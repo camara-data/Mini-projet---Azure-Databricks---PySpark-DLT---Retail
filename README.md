@@ -65,7 +65,7 @@ Des filtres (année, trimestre, catégorie de produit, magasin, canal de vente) 
 ## 8. Technologies utilisées
 
 * Microsoft Databricks
-* Python / PySpark
+* Python / PySpark/Lakeflow pipeline/LakeFlow job
 * ADLS Gen2
 * PostgreSQL / SQL
 * Salesforce
