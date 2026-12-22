@@ -1,70 +1,78 @@
-Mini-projet Databricks – Préparation des données d’un commerce
-1. Présentation du projet
-Ce mini-projet consiste à mieux organiser les données d’une activité commerciale dans Databricks.
+# Mini-projet Databricks – Analyse des ventes Retail
 
-Les informations sont réparties dans six tables : les clients, les magasins, les produits, les ventes, les lignes de vente et les stocks. Avant de pouvoir les utiliser facilement pour faire des analyses, ces données doivent être vérifiées, nettoyées et mises dans un format cohérent.
+## 1. Présentation du projet
 
-L’objectif général est de préparer ces informations pour qu’elles soient plus fiables et plus faciles à exploiter par la suite.
+Ce mini-projet consiste à mieux organiser et exploiter les données fictives d'un commerce à l'aide de Databricks.
 
-2. Objectifs du projet
-L’objectif de ce mini-projet est de mettre en place un traitement qui permet de :
+L'objectif est de transformer les données provenant de plusieurs sources en informations fiables et faciles à comprendre pour suivre l'activité commerciale.
 
-Centraliser les données commerciales dans un environnement Databricks.
-Nettoyer et organiser les informations provenant des différentes tables.
-Détecter les données manquantes ou incorrectes.
-Vérifier la qualité des données avant leur utilisation.
-Automatiser la préparation des données pour éviter les traitements manuels répétitifs.
-Mettre à disposition des données fiables pour les futures analyses et les rapports.
-3. Comment fonctionne le projet ?
-Le projet suit trois grandes étapes, appelées Bronze, Silver et Gold. On peut les comprendre comme trois niveaux de préparation des données.
+## 2. Contexte
 
-Bronze – Les données reçues
-C’est le point de départ. Cette couche contient les données récupérées depuis les sources, en gardant autant que possible leur forme d’origine.
+L'entreprise reçoit des données provenant de plusieurs sources : la base de données PostgreSQL (catalogue de produits et stocks), le système Salesforce (clients et opportunités de vente) et les fichiers du stockage Azure Blob (transactions).
 
-On y retrouve les informations concernant les clients, les magasins, les produits, les ventes et les stocks.
+Ces informations sont stockées à différents endroits et dans plusieurs formats. Il devient donc difficile de les regrouper pour avoir une vision globale de l'activité.
 
-Silver – Les données nettoyées
-C’est la partie principale de ce mini-projet.
+Les équipes ont besoin d'informations fiables et rapides pour mieux suivre les ventes, les produits et la performance des magasins.
 
-À cette étape, Databricks prépare les informations :
+## 3. Problème rencontré
 
-enlève les espaces inutiles dans les textes ;
-uniformise certaines valeurs, par exemple les noms ou les statuts ;
-vérifie que les dates, les nombres et les prix sont dans le bon format ;
-repère les informations manquantes ou incohérentes ;
-ajoute des informations permettant de savoir d’où viennent les données et quand elles ont été traitées.
-À la fin, les données sont rangées dans les tables Silver, dans dev_silver.retail.
+Les données sont dispersées dans plusieurs systèmes qui ne communiquent pas toujours entre eux.
 
-Gold – Les données prêtes pour les analyses
-La couche Gold servira ensuite à organiser les données pour les rapports et les analyses : par exemple, suivre les ventes, comparer les magasins ou analyser les stocks.
+Cela rend leur utilisation plus difficile et peut entraîner des erreurs ou des différences entre les informations.
 
-Cette partie est présentée dans l’architecture générale, mais le travail décrit dans ce mini-projet porte principalement sur la préparation Bronze vers Silver.
+De plus, les traitements manuels prennent du temps et compliquent le travail des équipes. Les utilisateurs ont également besoin de tableaux de bord simples pour consulter les résultats sans devoir manipuler directement les données.
 
-4. Les outils utilisés
-Databricks : l’environnement utilisé pour préparer les données.
-Lakeflow Spark Declarative Pipelines : l’outil Databricks qui organise et exécute les traitements.
-Python / PySpark : utilisés pour nettoyer et transformer les données.
-Delta Lake : le format de stockage des tables utilisées dans le projet.
-Unity Catalog : permet d’organiser et de retrouver les tables dans Databricks.
-5. Résultats obtenus
-À l'issue de ce mini-projet, une première chaîne de préparation des données Retail est mise en place entre Bronze et Silver.
+## 4. Solution proposée
 
-Elle permet notamment de :
+Pour répondre à ces besoins, nous avons mis en place une organisation des données avec Databricks.
 
-préparer les tables commerciales dans Databricks ;
-uniformiser les textes et les formats des données ;
-appliquer des contrôles pour repérer les informations incorrectes ;
-conserver des informations techniques pour suivre l’origine et la date de traitement des données ;
-organiser les traitements selon les besoins de chaque table ;
-disposer d’une base de données mieux structurée pour les prochaines étapes du projet.
-Les tables Silver constituent ainsi une base plus propre et plus fiable pour préparer les futures analyses et les rapports de suivi de l’activité commerciale.
+Les données provenant de PostgreSQL, de Salesforce et des fichiers blob sont regroupées, préparées et organisées en trois étapes : Bronze, Silver et Gold.
 
-6. En résumé
-Ce mini-projet permet de passer de données commerciales brutes à des données mieux organisées et vérifiées.
+Cette organisation permet de mieux contrôler les données et de les rendre plus faciles à utiliser.
 
-Il couvre six sujets importants : les clients, les magasins, les produits, les ventes, les détails des ventes et les stocks. Databricks automatise leur préparation, applique des contrôles et met les résultats à disposition dans la couche Silver.
+Des tableaux de bord interactifs permettent ensuite de suivre les principaux indicateurs. Une interface basée sur l'intelligence artificielle (Genie) est également utilisée pour faciliter la recherche d'informations et les analyses.
 
-Le but final est simple : disposer de données plus propres et plus fiables pour faciliter les analyses et les décisions liées à l’activité commerciale.
+## 5. Objectifs du projet
 
-Auteur
+* Regrouper les données provenant de plusieurs sources.
+* Nettoyer et vérifier les informations.
+* Automatiser la préparation des données.
+* Suivre les ventes, les produits et les magasins.
+* Faciliter l'accès aux informations.
+* Créer des tableaux de bord pour aider à la prise de décision.
+
+## 6. Fonctionnement du projet
+
+Le projet suit trois étapes :
+
+* **Bronze** : récupération et stockage des données d'origine.
+* **Silver** : nettoyage et préparation des données.
+* **Gold** : organisation des données pour les analyses et les tableaux de bord.
+
+Les traitements sont organisés et exécutés à l'aide de pipelines Databricks.
+
+## 7. Tableaux de bord
+
+Le tableau de bord « Retail - Analyse des ventes » comprend plusieurs vues :
+
+* Vue d'ensemble : chiffre d'affaires total, nombre de transactions, panier moyen, remises totales et clients uniques.
+* Suivi des ventes : évolution du chiffre d'affaires par jour, par catégorie de produit, par marque et top 10 des produits.
+* Performance des magasins : comparaison des magasins selon leur chiffre d'affaires.
+* Analyse des clients et des paiements : répartition par ville, par type de client, par canal de vente et par mode de paiement.
+
+Des filtres (année, trimestre, catégorie de produit, magasin, canal de vente) permettent d'explorer les résultats facilement.
+
+## 8. Technologies utilisées
+
+* Microsoft Databricks
+* Python / PySpark
+* ADLS Gen2
+* PostgreSQL / SQL
+* Salesforce
+* Delta Lake
+* Unity Catalog
+* GitHub
+
+## 9. Auteur
+
 Mamadou Mouctar CAMARA
